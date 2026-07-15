@@ -1,0 +1,102 @@
+{
+  "project_name": "AttendAI",
+  "theme": "Light & Dark Mode",
+  "archetype": "4 (Swiss & High-Contrast / IBM Carbon Style)",
+  "typography": {
+    "primary_font": "IBM Plex Sans",
+    "secondary_font": "Inter",
+    "headings": {
+      "family": "IBM Plex Sans",
+      "h1": "text-4xl sm:text-5xl lg:text-5xl tracking-tight font-semibold",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl tracking-tight font-medium",
+      "h3": "text-xl sm:text-2xl tracking-tight font-medium",
+      "h4": "text-lg sm:text-xl font-medium"
+    },
+    "body": {
+      "family": "IBM Plex Sans",
+      "text": "text-sm sm:text-base leading-relaxed"
+    },
+    "labels": {
+      "style": "uppercase text-xs tracking-[0.15em] font-medium text-muted-foreground"
+    }
+  },
+  "color_palette": {
+    "light_mode": {
+      "background": "#F4F4F4",
+      "surface": "#FFFFFF",
+      "primary": "#0F62FE",
+      "primary_hover": "#0353E9",
+      "text_main": "#161616",
+      "text_muted": "#525252",
+      "border": "#E0E0E0",
+      "success": "#24A148",
+      "danger": "#DA1E28",
+      "warning": "#F1C21B"
+    },
+    "dark_mode": {
+      "background": "#161616",
+      "surface": "#262626",
+      "primary": "#0F62FE",
+      "primary_hover": "#0353E9",
+      "text_main": "#F4F4F4",
+      "text_muted": "#A8A8A8",
+      "border": "#393939",
+      "success": "#24A148",
+      "danger": "#FA4D56",
+      "warning": "#F1C21B"
+    }
+  },
+  "layout_and_spacing": {
+    "philosophy": "Dense, grid-based, function-first layout. Use F-shaped reading pattern for KPIs.",
+    "sidebar": "Fixed width 256px (w-64), dark or high contrast background.",
+    "topbar": "Sticky, h-16, bordered bottom, contains profile and theme toggle.",
+    "cards": "Square corners (rounded-none or max rounded-sm), 1px solid borders, no soft drop shadows. Use flat surfaces.",
+    "spacing_scale": "Strict adherence to Tailwind scale: p-4 for compact cells, p-6 for standard cards, p-8 for main sections.",
+    "grid_system": "grid-cols-1 md:grid-cols-3 lg:grid-cols-4 or 12-column subgrid. Dense data layout."
+  },
+  "components": {
+    "strategy": "Use Shadcn UI with severe aesthetic overrides: remove rounded corners (rounded-none), remove shadows, use strict 1px borders.",
+    "tables": "Dense, crisp lines, explicit hover states (hover:bg-gray-100 dark:hover:bg-gray-800).",
+    "webcam_overlay": "Perceptual UI approach. Show live bounding boxes. Use dashed or crisp solid lines for face tracking rectangle. Overlay floating participant names.",
+    "chatbot_widget": "Floating bottom-right, square box, dark blue header, strict professional tone.",
+    "charts": "Recharts with Carbon-style tooltips (dark gray box, white text, zero border-radius). Use solid primary color for lines/bars. No gradients.",
+    "buttons": "Square edges, crisp padding (px-4 py-2), high contrast focus rings (focus:ring-2 focus:ring-blue-500 focus:ring-offset-2)."
+  },
+  "icons": {
+    "library": "lucide-react",
+    "style": "Stroke width 1.5, crisp, unadorned."
+  },
+  "motion": {
+    "philosophy": "Functional micro-interactions. Extremely fast transitions.",
+    "hover": "transition-colors duration-150 ease-in-out",
+    "page_load": "Subtle fade-in, staggered list items via framer-motion (max 0.2s delay)."
+  },
+  "accessibility": {
+    "contrast": "Ensure WCAG AA contrast for text. Primary blue on white is AA.",
+    "testing": "All interactive elements MUST include a data-testid attribute in kebab-case."
+  },
+  "media_urls": {
+    "login_background": {
+      "url": "https://images.pexels.com/photos/14902046/pexels-photo-14902046.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Modern university building exterior used for the landing/login page background. Add a bg-black/50 overlay."
+    },
+    "profile_student": {
+      "url": "https://images.pexels.com/photos/26872232/pexels-photo-26872232.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Professional young man for student or teacher profile avatar."
+    },
+    "profile_admin": {
+      "url": "https://images.pexels.com/photos/31869537/pexels-photo-31869537.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Professional woman for admin profile avatar."
+    }
+  },
+  "instructions_to_main_agent": [
+    "Do not use generic SaaS look. Strip away default Shadcn rounded corners; set --radius to 0 in tailwind base.",
+    "Implement a strict IBM Carbon visual language: solid backgrounds, 1px borders, high contrast typography.",
+    "The webcam attendance page should use a raw video element overlaid with absolute positioned tracking rectangles (mocked face detection bounding boxes with labels).",
+    "Ensure the dashboard uses a top-left aligned F-pattern layout for KPIs.",
+    "Implement the Chatbot as a floating square widget with an AI-labeled header.",
+    "Use data-testid attributes for everything clickable or actionable.",
+    "DO NOT use placeholder.com images. Strictly use the provided media_urls.",
+    "Set IBM Plex Sans as the main font. Do NOT use Inter for headings."
+  ]
+}

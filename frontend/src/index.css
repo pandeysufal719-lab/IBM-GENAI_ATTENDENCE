@@ -1,0 +1,158 @@
+/* AttendAI - IBM Carbon-inspired global styles */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 96%;              /* #F4F4F4 */
+    --foreground: 0 0% 9%;               /* #161616 */
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 9%;
+    --primary: 217 100% 53%;             /* #0F62FE */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 92%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 88%;
+    --muted-foreground: 0 0% 32%;        /* #525252 */
+    --accent: 217 100% 53%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 358 84% 49%;          /* #DA1E28 */
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 88%;                  /* #E0E0E0 */
+    --input: 0 0% 88%;
+    --ring: 217 100% 53%;
+    --success: 141 63% 39%;
+    --warning: 45 89% 53%;
+    --radius: 0rem;                       /* Carbon: square edges */
+    --sidebar: 0 0% 9%;
+    --sidebar-foreground: 0 0% 96%;
+  }
+
+  .dark {
+    --background: 0 0% 9%;                /* #161616 */
+    --foreground: 0 0% 96%;
+    --card: 0 0% 15%;                     /* #262626 */
+    --card-foreground: 0 0% 96%;
+    --popover: 0 0% 15%;
+    --popover-foreground: 0 0% 96%;
+    --primary: 217 100% 53%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 22%;
+    --secondary-foreground: 0 0% 96%;
+    --muted: 0 0% 22%;
+    --muted-foreground: 0 0% 66%;         /* #A8A8A8 */
+    --accent: 217 100% 53%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 354 96% 64%;           /* #FA4D56 */
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 22%;                   /* #393939 */
+    --input: 0 0% 22%;
+    --ring: 217 100% 53%;
+    --sidebar: 0 0% 4%;
+    --sidebar-foreground: 0 0% 96%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html, body, #root { height: 100%; }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'IBM Plex Sans', 'Inter', sans-serif;
+    font-feature-settings: 'ss01', 'cv11';
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4, h5 { font-family: 'IBM Plex Sans', sans-serif; letter-spacing: -0.01em; }
+  code, pre { font-family: 'IBM Plex Mono', monospace; }
+}
+
+/* Custom AttendAI utilities */
+.label-caps {
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: hsl(var(--muted-foreground));
+}
+
+.carbon-card {
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-radius: 0;
+  transition: border-color 150ms ease-in-out;
+}
+.carbon-card:hover { border-color: hsl(var(--primary)); }
+
+.carbon-btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.6rem 1rem; font-weight: 500; font-size: 0.875rem;
+  background: hsl(var(--primary)); color: white; border: none; cursor: pointer;
+  transition: background 150ms;
+}
+.carbon-btn:hover { background: hsl(217 100% 46%); }
+.carbon-btn:disabled { background: #8d8d8d; cursor: not-allowed; }
+
+.carbon-btn-ghost {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.5rem 0.9rem; font-size: 0.875rem;
+  background: transparent; color: hsl(var(--foreground));
+  border: 1px solid hsl(var(--border)); cursor: pointer;
+  transition: all 150ms;
+}
+.carbon-btn-ghost:hover { background: hsl(var(--secondary)); }
+
+.carbon-input {
+  width: 100%; padding: 0.65rem 0.9rem;
+  background: hsl(var(--card)); border: 1px solid hsl(var(--border));
+  color: hsl(var(--foreground)); font-size: 0.9rem;
+  outline: none; border-radius: 0;
+  transition: border-color 150ms;
+}
+.carbon-input:focus { border-color: hsl(var(--primary)); box-shadow: inset 0 -2px 0 hsl(var(--primary)); }
+
+.carbon-table { width: 100%; border-collapse: collapse; }
+.carbon-table th {
+  text-align: left; font-weight: 500; font-size: 0.75rem; text-transform: uppercase;
+  letter-spacing: 0.1em; padding: 0.75rem 1rem; background: hsl(var(--secondary));
+  border-bottom: 1px solid hsl(var(--border));
+}
+.carbon-table td { padding: 0.75rem 1rem; border-bottom: 1px solid hsl(var(--border)); font-size: 0.875rem; }
+.carbon-table tr:hover td { background: hsl(var(--secondary)); }
+
+.sidebar-link {
+  display: flex; align-items: center; gap: 0.75rem;
+  padding: 0.75rem 1.25rem; color: #c6c6c6; font-size: 0.875rem;
+  border-left: 3px solid transparent; cursor: pointer;
+  transition: all 150ms;
+}
+.sidebar-link:hover { background: #262626; color: #fff; }
+.sidebar-link.active { background: #262626; color: #fff; border-left-color: hsl(var(--primary)); }
+
+.fade-in { animation: fadeIn 200ms ease-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+.slide-up { animation: slideUp 320ms cubic-bezier(0.16,1,0.3,1); }
+@keyframes slideUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+.stagger > * { opacity: 0; animation: slideUp 400ms cubic-bezier(0.16,1,0.3,1) forwards; }
+.stagger > *:nth-child(1) { animation-delay: 40ms; }
+.stagger > *:nth-child(2) { animation-delay: 90ms; }
+.stagger > *:nth-child(3) { animation-delay: 140ms; }
+.stagger > *:nth-child(4) { animation-delay: 190ms; }
+.stagger > *:nth-child(5) { animation-delay: 240ms; }
+.stagger > *:nth-child(6) { animation-delay: 290ms; }
+
+.pulse-dot { animation: pulseDot 1.6s infinite; }
+@keyframes pulseDot { 0%,100% {opacity:1;} 50% {opacity:0.35;} }
+
+.scroll-hidden::-webkit-scrollbar { display: none; }
+.scroll-hidden { scrollbar-width: none; }
+
+/* Card hover elevate */
+.carbon-card { transition: border-color 150ms, transform 200ms, box-shadow 200ms; }
+.carbon-card:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(15,98,254,0.08); }
